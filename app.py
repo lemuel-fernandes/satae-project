@@ -2,11 +2,10 @@
 SATAE – Synaptic Adaptive Threat Analysis Engine
 Full-stack Streamlit application for behavioral AI detection and malware analysis.
 """
-import json
-
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
+from components.mouse_tracker import mouse_tracker
 from utils.mouse_features import (
     extract_mouse_features,
     simulate_ai_mouse,
@@ -166,10 +165,12 @@ elif menu == "Behavioral Intelligence":
             num_points = 100
     
     # Prepare session state for manual recording
-    if "mouse_data" not in st.session_state:
-        st.session_state["mouse_data"] = []
     if "mouse_recording" not in st.session_state:
         st.session_state["mouse_recording"] = False
+    if "mouse_tracker_reset_id" not in st.session_state:
+        st.session_state["mouse_tracker_reset_id"] = 0
+    if "last_recorded_points" not in st.session_state:
+        st.session_state["last_recorded_points"] = []
 
     with col2:
         st.subheader("Quick Stats")
@@ -177,9 +178,12 @@ elif menu == "Behavioral Intelligence":
             st.metric("Sample Points", num_points)
             st.metric("Model Status", "✅ Ready")
         else:
-            recorded = len(st.session_state["mouse_data"])
+            recorded = len(st.session_state.get("last_recorded_points", []))
             st.metric("Recorded Points", recorded)
             st.metric("Recording", "✅ Active" if st.session_state["mouse_recording"] else "❌ Paused")
+
+            if st.checkbox("Show debug info", key="debug_mouse"):
+                st.write("Recorded points (first 10):", st.session_state.get("last_recorded_points", [])[:10])
 
     st.divider()
 
@@ -266,106 +270,38 @@ elif menu == "Behavioral Intelligence":
     else:
         col1, col2 = st.columns([2, 1])
 
-        # Hidden fields used by JS to store/communicate mouse movement points
-        if "mouse_data_json" not in st.session_state:
-            st.session_state["mouse_data_json"] = "[]"
-        if "mouse_recording" not in st.session_state:
-            st.session_state["mouse_recording"] = False
-        if "mouse_data_reset" not in st.session_state:
-            st.session_state["mouse_data_reset"] = False
-
-        # Reset mouse data on demand (handled before widget instantiation)
-        if st.session_state["mouse_data_reset"]:
-            st.session_state["mouse_data_json"] = "[]"
-            st.session_state["mouse_data_reset"] = False
-
-        st.text_area(
-            "Mouse Data",
-            value=st.session_state["mouse_data_json"],
-            key="mouse_data_json",
-            height=1,
-            label_visibility="collapsed",
-        )
-
-        # Parent page listener: receives mouse points from the iframe and stores them in the hidden text area
-        st.markdown(
-            """
-            <script>
-            window.addEventListener('message', (event) => {
-                try {
-                    if (!event.data || event.data.type !== 'mouse_data') return;
-
-                    const textarea = document.querySelector('textarea[aria-label="Mouse Data"]');
-                    if (!textarea) return;
-
-                    textarea.value = JSON.stringify(event.data.points);
-                    textarea.dispatchEvent(new Event('input', { bubbles: true }));
-                } catch (err) {
-                    console.warn('mouse tracking listener error', err);
-                }
-            });
-            </script>
-            """,
-            unsafe_allow_html=True,
-        )
-
         with col1:
             if st.button("▶️ Start Recording", key="start_record"):
                 st.session_state["mouse_recording"] = True
-                st.session_state["mouse_data_reset"] = True
+                st.session_state["mouse_tracker_reset_id"] += 1
                 st.experimental_rerun()
             if st.button("⏹️ Stop Recording", key="stop_record"):
                 st.session_state["mouse_recording"] = False
 
             if st.session_state["mouse_recording"]:
                 st.markdown("**Move your mouse inside the box below to record behavior.**")
-                tracker_html = """
-                <div id=\"tracker\" style=\"width:100%;height:280px;border:2px dashed #888;border-radius:12px;display:flex;align-items:center;justify-content:center;\">
-                    <span style=\"font-size:14px;color:#555;\">Move your mouse here...</span>
-                </div>
-                <script>
-                const box = document.getElementById('tracker');
-                let buffer = [];
-                let lastSend = Date.now();
 
-                function sendPoints() {
-                    if (buffer.length === 0) return;
-                    window.parent.postMessage({ type: 'mouse_data', points: buffer }, '*');
-                    buffer = [];
-                }
+            # Render the custom mouse tracker component
+            component_key = f"mouse_tracker_{st.session_state['mouse_tracker_reset_id']}"
+            recorded_points = mouse_tracker(
+                recording=st.session_state["mouse_recording"],
+                height=320,
+                key=component_key,
+            )
 
-                box.addEventListener('mousemove', (e) => {
-                    const rect = box.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const t = performance.now() / 1000;
-                    buffer.push([x, y, t]);
-
-                    const now = Date.now();
-                    if (now - lastSend > 100) {
-                        sendPoints();
-                        lastSend = now;
-                    }
-                });
-
-                // Send remaining points before unload
-                window.addEventListener('beforeunload', sendPoints);
-                </script>
-                """
-
-                st.components.v1.html(tracker_html, height=320)
+            # Keep a snapshot in session_state so stats column can read it
+            if isinstance(recorded_points, list):
+                st.session_state["last_recorded_points"] = recorded_points
 
         with col2:
             if st.button("🔄 Reset Recording", key="reset_record"):
                 st.session_state["mouse_recording"] = False
-                st.session_state["mouse_data_reset"] = True
+                st.session_state["mouse_tracker_reset_id"] += 1
+                st.session_state["last_recorded_points"] = []
                 st.experimental_rerun()
 
             if st.button("🧪 Analyze Movement", key="analyze_manual"):
-                try:
-                    mouse_data = json.loads(st.session_state.get("mouse_data_json", "[]"))
-                except Exception:
-                    mouse_data = []
+                mouse_data = st.session_state.get("last_recorded_points", [])
 
                 if len(mouse_data) < 3:
                     st.warning("Need at least 3 recorded points to analyze. Move your mouse in the box.")

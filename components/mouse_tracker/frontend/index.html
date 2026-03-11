@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      #tracker {
+        width: 100%;
+        height: 100%;
+        border: 2px dashed #888;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        font-family: system-ui, sans-serif;
+        user-select: none;
+      }
+      #tracker.recording {
+        border-color: #3b82f6;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="tracker">Move your mouse here...</div>
+    <script>
+      const tracker = document.getElementById("tracker");
+
+      let points = [];
+      let recording = false;
+
+      function setRecording(value) {
+        recording = value;
+        if (recording) {
+          tracker.classList.add("recording");
+          tracker.textContent = "Recording...";
+        } else {
+          tracker.classList.remove("recording");
+          tracker.textContent = "Move your mouse here...";
+        }
+      }
+
+      function pushPoint(point) {
+        points.push(point);
+        if (points.length > 1200) {
+          points = points.slice(-1200);
+        }
+        Streamlit.setComponentValue(points);
+      }
+
+      tracker.addEventListener("mousemove", (e) => {
+        if (!recording) return;
+        const rect = tracker.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const t = performance.now() / 1000;
+        pushPoint([x, y, t]);
+      });
+
+      const renderListener = (event) => {
+        if (!event.detail) return;
+        const args = event.detail.args || {};
+        setRecording(Boolean(args.recording));
+      };
+
+      Streamlit.events.addEventListener(Streamlit.RENDER_EVENT, renderListener);
+      // Initialize with current args
+      Streamlit.setComponentValue(points);
+    </script>
+  </body>
+</html>
