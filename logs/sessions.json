@@ -1,0 +1,1496 @@
+[
+  {
+    "timestamp": "2026-02-24T15:36:23.971460",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:29.283502",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:36.597505",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:37.598023",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:38.667514",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:39.868262",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:40.908476",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:44.508697",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:47.161295",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:48.361748",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:36:48.529747",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:38:53.482959",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:38:55.964711",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:38:56.571231",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:38:56.755423",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:38:56.921421",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:38:57.150429",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:00.130615",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:00.662567",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:00.839567",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:00.999566",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:01.225567",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:01.404571",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:01.611279",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:08.389455",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:14.119474",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:18.804683",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:19.850202",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:20.587794",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:20.774793",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:20.942793",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:21.125829",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:21.271836",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:21.517067",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:21.690598",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:21.866604",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:22.008605",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:22.199597",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:22.376604",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:22.554684",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:22.732848",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:22.931858",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:23.112853",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:23.250853",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:23.416853",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:23.558847",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:26.764837",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:26.929759",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:27.110559",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:27.299547",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:27.426475",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:27.569561",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:28.847702",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:29.025707",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:29.188707",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:29.369707",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:29.561702",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:29.728907",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:29.895005",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:30.082913",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:30.293909",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:30.494907",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:30.681914",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:30.905914",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:31.091913",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:31.304915",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:32.925994",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:33.919915",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:35.743914",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:39:36.351913",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:41:54.966874",
+    "type": "malware",
+    "filename": "91183972e908c013504d12d00c45f8576d733353c1c5274ebbd1c7c2e741f164.zip",
+    "classification": "Safe",
+    "confidence": 0.78,
+    "risk_score": 15,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:49.462110",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:49.656092",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:50.906484",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:51.079464",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:51.268433",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:51.443434",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:51.568520",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:51.705467",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:51.844518",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:52.216434",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:52.338514",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:52.610433",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:52.791622",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:53.000951",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:53.211021",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:54.007675",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:54.641330",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:55.442942",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:56.095499",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:56.531303",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:56.760122",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:57.073057",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:57.239842",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:57.426632",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:57.609395",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:57.800145",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:57.978954",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:58.161953",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:58.331954",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:42:58.544039",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:43:01.755053",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:43:01.920136",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:43:02.095846",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:43:02.264169",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:43:02.465877",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:43:02.680879",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:47:27.956283",
+    "type": "malware",
+    "filename": "test_suspicious.exe",
+    "classification": "Safe",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:47:34.296736",
+    "type": "malware",
+    "filename": "test_clean.exe",
+    "classification": "Safe",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:47:47.574525",
+    "type": "malware",
+    "filename": "test_clean.exe",
+    "classification": "Safe",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:17.274960",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:17.825605",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:18.001513",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:18.159594",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:18.343490",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:18.520490",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:18.700028",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:18.845323",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:20.728162",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-02-24T15:52:25.714894",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:53:54.856746",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:53:58.901001",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:53:59.515015",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:53:59.900888",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:00.112908",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:00.250888",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:01.070890",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:02.440422",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:02.644422",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:02.818405",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:03.144404",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:03.310406",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:03.508552",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:03.806555",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:03.995555",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:04.147574",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:07.578600",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:08.684070",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:08.863069",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:09.054070",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:09.231068",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:09.394069",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:10.122069",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:54:16.443872",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:10.967513",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:11.865774",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:12.072605",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:12.239198",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:12.419158",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:13.677693",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:13.892233",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:14.056283",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:14.212440",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:14.351031",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:19.099226",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:25.313424",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:50.492328",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:54.992158",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:55:56.746743",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T09:56:00.434882",
+    "type": "behavioral",
+    "filename": "Simulation (AI Bot Movement)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:22.096729",
+    "type": "behavioral",
+    "filename": "Simulation (Human Movement)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:27.908060",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:28.678558",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:29.169135",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:29.613175",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "Human",
+    "confidence": 1.0,
+    "risk_score": 20,
+    "risk_level": "Low"
+  },
+  {
+    "timestamp": "2026-03-10T10:09:29.947627",
+    "type": "behavioral",
+    "filename": "Simulation (Random)",
+    "classification": "AI Bot",
+    "confidence": 0.78,
+    "risk_score": 78,
+    "risk_level": "Critical"
+  }
+]

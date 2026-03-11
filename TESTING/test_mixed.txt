@@ -1,0 +1,40 @@
+# Mixed API Calls for Testing Malware Detection
+
+# -----------------------
+# Normal / benign operations
+# -----------------------
+OpenFile("C:\Users\Documents\report.docx")
+ReadFile("C:\Users\Documents\report.docx")
+WriteFile("C:\Users\Documents\summary.txt")
+CloseFile("C:\Users\Documents\summary.txt")
+ConnectDatabase("localhost", "user", "password")
+SendEmail("user@example.com", "Weekly Report", "See attached report.")
+LogEvent("Application started")
+ListDirectory("C:\Users\Documents")
+CopyFile("C:\Users\Downloads\image.jpg", "C:\Users\Pictures\image.jpg")
+CreateFolder("C:\Users\Temp\TestFolder")
+
+# -----------------------
+# Suspicious / malware-like calls (safe, not executed)
+# -----------------------
+OpenProcess(PROCESS_ALL_ACCESS, PID=1234)
+VirtualAllocEx(PROCESS_HANDLE, 4096)
+WriteProcessMemory(PROCESS_HANDLE, 0x00400000, SHELLCODE, 512)
+CreateRemoteThread(PROCESS_HANDLE, 0x00400000)
+GetProcAddress("kernel32.dll", "LoadLibraryA")
+LoadLibrary("user32.dll")
+DeleteFile("C:\Windows\System32\important.dll")
+RegistryWrite("HKEY_LOCAL_MACHINE\Software\Malware", "Enabled", 1)
+Base64Decode("U29tZSBmYWtlIG1hbHdhcmUgY29kZQ==")
+InvokePowerShell("Start-Process notepad.exe -Verb RunAs")
+SetWindowsHookEx(WH_KEYBOARD_LL, hookProc, HINSTANCE, 0)
+
+# -----------------------
+# Mixed / realistic
+# -----------------------
+OpenFile("C:\Users\Downloads\setup.log")
+ReadFile("C:\Users\Downloads\setup.log")
+GetProcAddress("kernel32.dll", "GetModuleHandleA")
+WriteFile("C:\Users\Documents\output.txt")
+VirtualAllocEx(PROCESS_HANDLE, 8192)
+ListDirectory("C:\Users\Desktop")

@@ -1,0 +1,16 @@
+MZÿÿ    This is a fake EXE header
+PE    FakeHeader
+Machine: 0x14c
+NumberOfSections: 3
+TimeDateStamp: 0x5B7E3A2C
+PointerToSymbolTable: 0
+NumberOfSymbols: 0
+SizeOfOptionalHeader: 224
+Characteristics: 0x102
+Section 1: .text, VirtualSize=4096, RawSize=512
+Section 2: .data, VirtualSize=2048, RawSize=256
+Section 3: .rsrc, VirtualSize=1024, RawSize=128
+Imports:
+  KERNEL32.dll: LoadLibraryA, GetProcAddress
+  USER32.dll: MessageBoxA
+Signature: None
