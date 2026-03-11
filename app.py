@@ -278,59 +278,15 @@ elif menu == "Behavioral Intelligence":
             if st.session_state["mouse_recording"]:
                 st.markdown("**Move your mouse inside the box below to record behavior.**")
 
-            # Render the HTML-based tracker component
-            # The component uses Streamlit.setComponentValue to return the point list.
-            component_value = st.components.v1.html(
-                """
-                <div id=\"tracker\" style=\"width:100%;height:280px;border:2px dashed #888;border-radius:12px;display:flex;align-items:center;justify-content:center;\">
-                    <span style=\"font-size:14px;color:#555;\">Move your mouse here...</span>
-                </div>
-                <script>
-                const box = document.getElementById('tracker');
-                let buffer = [];
-                let lastSend = Date.now();
-
-                function sendPoints() {
-                    if (buffer.length === 0) return;
-                    if (typeof Streamlit !== 'undefined' && Streamlit.setComponentValue) {
-                        Streamlit.setComponentValue(buffer);
-                    }
-                    buffer = [];
-                }
-
-                function ensureStreamlit() {
-                    return typeof Streamlit !== 'undefined' && Streamlit.setComponentValue;
-                }
-
-                // Initialize the component value so Python always sees a list
-                if (ensureStreamlit()) {
-                    Streamlit.setComponentValue([]);
-                }
-
-                box.addEventListener('mousemove', (e) => {
-                    if (!ensureStreamlit()) return;
-                    const rect = box.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const t = performance.now() / 1000;
-                    buffer.push([x, y, t]);
-
-                    const now = Date.now();
-                    if (now - lastSend > 100) {
-                        sendPoints();
-                        lastSend = now;
-                    }
-                });
-
-                window.addEventListener('beforeunload', sendPoints);
-                </script>
-                """,
+            # Render the custom mouse tracker component
+            recorded_points = mouse_tracker(
+                recording=st.session_state["mouse_recording"],
                 height=320,
+                key="mouse_tracker",
             )
 
-            # Save the returned component value into session state for use elsewhere
-            if isinstance(component_value, list):
-                st.session_state["mouse_data"] = component_value
+            if isinstance(recorded_points, list):
+                st.session_state["mouse_data"] = recorded_points
 
         with col2:
             if st.button("🔄 Reset Recording", key="reset_record"):
