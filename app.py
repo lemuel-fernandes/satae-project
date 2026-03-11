@@ -266,18 +266,18 @@ elif menu == "Behavioral Intelligence":
     else:
         col1, col2 = st.columns([2, 1])
 
-# Hidden fields used by JS to store/communicate mouse movement points
-    if "mouse_data_json" not in st.session_state:
-        st.session_state["mouse_data_json"] = "[]"
-    if "mouse_recording" not in st.session_state:
-        st.session_state["mouse_recording"] = False
-    if "mouse_data_reset" not in st.session_state:
-        st.session_state["mouse_data_reset"] = False
+        # Hidden fields used by JS to store/communicate mouse movement points
+        if "mouse_data_json" not in st.session_state:
+            st.session_state["mouse_data_json"] = "[]"
+        if "mouse_recording" not in st.session_state:
+            st.session_state["mouse_recording"] = False
+        if "mouse_data_reset" not in st.session_state:
+            st.session_state["mouse_data_reset"] = False
 
-    # Reset mouse data on demand (handled before widget instantiation)
-    if st.session_state["mouse_data_reset"]:
-        st.session_state["mouse_data_json"] = "[]"
-        st.session_state["mouse_data_reset"] = False
+        # Reset mouse data on demand (handled before widget instantiation)
+        if st.session_state["mouse_data_reset"]:
+            st.session_state["mouse_data_json"] = "[]"
+            st.session_state["mouse_data_reset"] = False
 
         st.text_area(
             "Mouse Data",
