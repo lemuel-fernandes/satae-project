@@ -163,91 +163,230 @@ elif menu == "Behavioral Intelligence":
             )
             num_points = 100
     
+    # Prepare session state for manual recording
+    if "mouse_data" not in st.session_state:
+        st.session_state["mouse_data"] = []
+    if "mouse_recording" not in st.session_state:
+        st.session_state["mouse_recording"] = False
+
     with col2:
         st.subheader("Quick Stats")
-        st.metric("Sample Points", num_points)
-        st.metric("Model Status", "✅ Ready")
-    
-    st.divider()
-    
-    if st.button("▶️ Start Behavioral Analysis", key="behavior_analyze"):
-        with st.spinner("Analyzing behavioral patterns..."):
-            # Generate appropriate mouse data
-            if simulation_type == "Human Movement":
-                mouse_data = simulate_human_mouse(num_points)
-            elif simulation_type == "AI Bot Movement":
-                mouse_data = simulate_ai_mouse(num_points)
-            else:
-                choice = np.random.choice([0, 1])
-                mouse_data = simulate_human_mouse(num_points) if choice else simulate_ai_mouse(num_points)
-            
-            # Extract features
-            features = extract_mouse_features(mouse_data)
-            
-            # Classify
-            classification, confidence = behavior_service.classify_behavior(features)
-            risk_score = scoring_service.calculate_risk_score(confidence, classification)
-            
-            # Log result
-            scoring_service.log_analysis(
-                "behavioral",
-                f"Simulation ({simulation_type})",
-                classification,
-                confidence,
-                risk_score
-            )
-        
-        # Display results
-        col1, col2, col3 = st.columns(3)
-        
-        with col1:
-            st.subheader("Classification")
-            color = "🟢" if classification == "Human" else "🔴"
-            st.markdown(f"# {color} {classification}")
-        
-        with col2:
-            st.subheader("Confidence")
-            st.metric("", f"{confidence*100:.1f}%")
-        
-        with col3:
-            st.subheader("Risk Score")
-            risk_level = scoring_service.get_risk_level(risk_score)
-            risk_color = scoring_service.get_risk_color(risk_score)
-            st.markdown(f"# {risk_color} {risk_score}")
-            st.caption(f"Level: {risk_level}")
-        
-        st.divider()
-        
-        # Detailed metrics
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            st.subheader("Behavioral Features")
-            st.metric("Velocity Variance", f"{features[0]:.2f}")
-            st.metric("Acceleration Variance", f"{features[1]:.2f}")
-        
-        with col2:
-            st.subheader("Pattern Metrics")
-            st.metric("Curvature", f"{features[2]:.4f}")
-            st.metric("Jitter", f"{features[3]:.2f}")
-        
-        st.divider()
-        
-        # CAPTCHA challenge for suspected bots
-        if classification == "AI Bot" and confidence > 0.7:
-            st.warning("⚠️ Automated Pattern Detected")
+        if analysis_mode == "Auto Simulation":
+            st.metric("Sample Points", num_points)
+            st.metric("Model Status", "✅ Ready")
+        else:
+            recorded = len(st.session_state["mouse_data"])
+            st.metric("Recorded Points", recorded)
+            st.metric("Recording", "✅ Active" if st.session_state["mouse_recording"] else "❌ Paused")
 
-            # Lock the application until the CAPTCHA is passed
-            if not st.session_state.get("captcha_required", False):
-                st.session_state["captcha_required"] = True
-                st.session_state["captcha_passed"] = False
+    st.divider()
+
+    if analysis_mode == "Auto Simulation":
+        if st.button("▶️ Start Behavioral Analysis", key="behavior_analyze"):
+            with st.spinner("Analyzing behavioral patterns..."):
+                # Generate appropriate mouse data
+                if simulation_type == "Human Movement":
+                    mouse_data = simulate_human_mouse(num_points)
+                elif simulation_type == "AI Bot Movement":
+                    mouse_data = simulate_ai_mouse(num_points)
+                else:
+                    choice = np.random.choice([0, 1])
+                    mouse_data = simulate_human_mouse(num_points) if choice else simulate_ai_mouse(num_points)
+
+                # Extract features
+                features = extract_mouse_features(mouse_data)
+
+                # Classify
+                classification, confidence = behavior_service.classify_behavior(features)
+                risk_score = scoring_service.calculate_risk_score(confidence, classification)
+
+                # Log result
+                scoring_service.log_analysis(
+                    "behavioral",
+                    f"Simulation ({simulation_type})",
+                    classification,
+                    confidence,
+                    risk_score
+                )
+
+            # Display results
+            col1, col2, col3 = st.columns(3)
+
+            with col1:
+                st.subheader("Classification")
+                color = "🟢" if classification == "Human" else "🔴"
+                st.markdown(f"# {color} {classification}")
+
+            with col2:
+                st.subheader("Confidence")
+                st.metric("", f"{confidence*100:.1f}%")
+
+            with col3:
+                st.subheader("Risk Score")
+                risk_level = scoring_service.get_risk_level(risk_score)
+                risk_color = scoring_service.get_risk_color(risk_score)
+                st.markdown(f"# {risk_color} {risk_score}")
+                st.caption(f"Level: {risk_level}")
+
+            st.divider()
+
+            # Detailed metrics
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.subheader("Behavioral Features")
+                st.metric("Velocity Variance", f"{features[0]:.2f}")
+                st.metric("Acceleration Variance", f"{features[1]:.2f}")
+
+            with col2:
+                st.subheader("Pattern Metrics")
+                st.metric("Curvature", f"{features[2]:.4f}")
+                st.metric("Jitter", f"{features[3]:.2f}")
+
+            st.divider()
+
+            # CAPTCHA challenge for suspected bots
+            if classification == "AI Bot" and confidence > 0.7:
+                st.warning("⚠️ Automated Pattern Detected")
+
+                # Lock the application until the CAPTCHA is passed
+                if not st.session_state.get("captcha_required", False):
+                    st.session_state["captcha_required"] = True
+                    st.session_state["captcha_passed"] = False
+                    st.experimental_rerun()
+
+                st.info("The app is locked until the CAPTCHA is completed.")
+                if st.button("🔐 Verify CAPTCHA", key="captcha_verify"):
+                    st.session_state["captcha_passed"] = True
+                    st.session_state["captcha_required"] = False
+                    st.success("✅ Human Verified! CAPTCHA Challenge Passed")
+
+    else:
+        col1, col2 = st.columns([2, 1])
+
+        with col1:
+            if st.button("▶️ Start Recording", key="start_record"):
+                st.session_state["mouse_data"] = []
+                st.session_state["mouse_recording"] = True
+                st.experimental_rerun()
+            if st.button("⏹️ Stop Recording", key="stop_record"):
+                st.session_state["mouse_recording"] = False
+
+            if st.session_state["mouse_recording"]:
+                st.markdown("**Move your mouse inside the box below to record behavior.**")
+                tracker_html = """
+                <div id=\"tracker\" style=\"width:100%;height:280px;border:2px dashed #888;border-radius:12px;display:flex;align-items:center;justify-content:center;\">
+                    <span style=\"font-size:14px;color:#555;\">Move your mouse here...</span>
+                </div>
+                <script>
+                const box = document.getElementById('tracker');
+                let buffer = [];
+                let lastSend = Date.now();
+
+                function sendPoints() {
+                    if (buffer.length === 0) return;
+                    Streamlit.setComponentValue(buffer);
+                    buffer = [];
+                }
+
+                box.addEventListener('mousemove', (e) => {
+                    const rect = box.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const t = performance.now() / 1000;
+                    buffer.push([x, y, t]);
+
+                    const now = Date.now();
+                    if (now - lastSend > 100) {
+                        sendPoints();
+                        lastSend = now;
+                    }
+                });
+
+                // Send remaining points before unload
+                window.addEventListener('beforeunload', sendPoints);
+                </script>
+                """
+
+                raw = st.components.v1.html(tracker_html, height=320, key="mouse_tracker")
+
+                if raw:
+                    existing = st.session_state.get("mouse_data", [])
+                    existing.extend(raw)
+                    # Cap stored points to avoid excessive memory usage
+                    st.session_state["mouse_data"] = existing[-800:]
+
+        with col2:
+            if st.button("🔄 Reset Recording", key="reset_record"):
+                st.session_state["mouse_data"] = []
+                st.session_state["mouse_recording"] = False
                 st.experimental_rerun()
 
-            st.info("The app is locked until the CAPTCHA is completed.")
-            if st.button("🔐 Verify CAPTCHA", key="captcha_verify"):
-                st.session_state["captcha_passed"] = True
-                st.session_state["captcha_required"] = False
-                st.success("✅ Human Verified! CAPTCHA Challenge Passed")
+            if st.button("🧪 Analyze Movement", key="analyze_manual"):
+                if len(st.session_state["mouse_data"]) < 3:
+                    st.warning("Need at least 3 recorded points to analyze. Move your mouse in the box.")
+                else:
+                    with st.spinner("Analyzing recorded movement..."):
+                        mouse_data = st.session_state["mouse_data"]
+                        features = extract_mouse_features(mouse_data)
+                        classification, confidence = behavior_service.classify_behavior(features)
+                        risk_score = scoring_service.calculate_risk_score(confidence, classification)
+                        scoring_service.log_analysis(
+                            "behavioral",
+                            "Manual Recording",
+                            classification,
+                            confidence,
+                            risk_score
+                        )
+
+                    # Display results
+                    col1, col2, col3 = st.columns(3)
+
+                    with col1:
+                        st.subheader("Classification")
+                        color = "🟢" if classification == "Human" else "🔴"
+                        st.markdown(f"# {color} {classification}")
+
+                    with col2:
+                        st.subheader("Confidence")
+                        st.metric("", f"{confidence*100:.1f}%")
+
+                    with col3:
+                        st.subheader("Risk Score")
+                        risk_level = scoring_service.get_risk_level(risk_score)
+                        risk_color = scoring_service.get_risk_color(risk_score)
+                        st.markdown(f"# {risk_color} {risk_score}")
+                        st.caption(f"Level: {risk_level}")
+
+                    st.divider()
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        st.subheader("Behavioral Features")
+                        st.metric("Velocity Variance", f"{features[0]:.2f}")
+                        st.metric("Acceleration Variance", f"{features[1]:.2f}")
+
+                    with col2:
+                        st.subheader("Pattern Metrics")
+                        st.metric("Curvature", f"{features[2]:.4f}")
+                        st.metric("Jitter", f"{features[3]:.2f}")
+
+                    st.divider()
+
+                    if classification == "AI Bot" and confidence > 0.7:
+                        st.warning("⚠️ Automated Pattern Detected")
+
+                        if not st.session_state.get("captcha_required", False):
+                            st.session_state["captcha_required"] = True
+                            st.session_state["captcha_passed"] = False
+                            st.experimental_rerun()
+
+                        st.info("The app is locked until the CAPTCHA is completed.")
+                        if st.button("🔐 Verify CAPTCHA", key="captcha_verify"):
+                            st.session_state["captcha_passed"] = True
+                            st.session_state["captcha_required"] = False
+                            st.success("✅ Human Verified! CAPTCHA Challenge Passed")
 
 # ─────────────────────────────────────────────
 # MALWARE ANALYSIS MODULE
