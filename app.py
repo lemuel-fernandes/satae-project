@@ -270,7 +270,7 @@ elif menu == "Behavioral Intelligence":
         with col1:
             if st.button("▶️ Start Recording", key="start_record"):
                 st.session_state["mouse_recording"] = True
-                st.session_state["mouse_tracker_reset_id"] += 1
+                st.session_state["mouse_data"] = []
                 st.experimental_rerun()
             if st.button("⏹️ Stop Recording", key="stop_record"):
                 st.session_state["mouse_recording"] = False
