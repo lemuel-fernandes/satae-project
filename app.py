@@ -5,7 +5,6 @@ Full-stack Streamlit application for behavioral AI detection and malware analysi
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
-from components.mouse_tracker import mouse_tracker
 from utils.mouse_features import (
     extract_mouse_features,
     simulate_ai_mouse,
@@ -167,10 +166,8 @@ elif menu == "Behavioral Intelligence":
     # Prepare session state for manual recording
     if "mouse_recording" not in st.session_state:
         st.session_state["mouse_recording"] = False
-    if "mouse_tracker_reset_id" not in st.session_state:
-        st.session_state["mouse_tracker_reset_id"] = 0
-    if "last_recorded_points" not in st.session_state:
-        st.session_state["last_recorded_points"] = []
+    if "mouse_data" not in st.session_state:
+        st.session_state["mouse_data"] = []
 
     with col2:
         st.subheader("Quick Stats")
@@ -178,12 +175,12 @@ elif menu == "Behavioral Intelligence":
             st.metric("Sample Points", num_points)
             st.metric("Model Status", "✅ Ready")
         else:
-            recorded = len(st.session_state.get("last_recorded_points", []))
+            recorded = len(st.session_state.get("mouse_data", []))
             st.metric("Recorded Points", recorded)
             st.metric("Recording", "✅ Active" if st.session_state["mouse_recording"] else "❌ Paused")
 
             if st.checkbox("Show debug info", key="debug_mouse"):
-                st.write("Recorded points (first 10):", st.session_state.get("last_recorded_points", [])[:10])
+                st.write("Recorded points (first 10):", st.session_state.get("mouse_data", [])[:10])
 
     st.divider()
 
@@ -281,27 +278,57 @@ elif menu == "Behavioral Intelligence":
             if st.session_state["mouse_recording"]:
                 st.markdown("**Move your mouse inside the box below to record behavior.**")
 
-            # Render the custom mouse tracker component
-            component_key = f"mouse_tracker_{st.session_state['mouse_tracker_reset_id']}"
-            recorded_points = mouse_tracker(
-                recording=st.session_state["mouse_recording"],
+            # Render the HTML-based tracker component
+            # The component uses Streamlit.setComponentValue to return the point list.
+            component_value = st.components.v1.html(
+                """
+                <div id=\"tracker\" style=\"width:100%;height:280px;border:2px dashed #888;border-radius:12px;display:flex;align-items:center;justify-content:center;\">
+                    <span style=\"font-size:14px;color:#555;\">Move your mouse here...</span>
+                </div>
+                <script>
+                const box = document.getElementById('tracker');
+                let buffer = [];
+                let lastSend = Date.now();
+
+                function sendPoints() {
+                    if (buffer.length === 0) return;
+                    Streamlit.setComponentValue(buffer);
+                    buffer = [];
+                }
+
+                box.addEventListener('mousemove', (e) => {
+                    if (!Streamlit) return;
+                    const rect = box.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const t = performance.now() / 1000;
+                    buffer.push([x, y, t]);
+
+                    const now = Date.now();
+                    if (now - lastSend > 100) {
+                        sendPoints();
+                        lastSend = now;
+                    }
+                });
+
+                window.addEventListener('beforeunload', sendPoints);
+                </script>
+                """,
                 height=320,
-                key=component_key,
             )
 
-            # Keep a snapshot in session_state so stats column can read it
-            if isinstance(recorded_points, list):
-                st.session_state["last_recorded_points"] = recorded_points
+            # Save the returned component value into session state for use elsewhere
+            if isinstance(component_value, list):
+                st.session_state["mouse_data"] = component_value
 
         with col2:
             if st.button("🔄 Reset Recording", key="reset_record"):
                 st.session_state["mouse_recording"] = False
-                st.session_state["mouse_tracker_reset_id"] += 1
-                st.session_state["last_recorded_points"] = []
+                st.session_state["mouse_data"] = []
                 st.experimental_rerun()
 
             if st.button("🧪 Analyze Movement", key="analyze_manual"):
-                mouse_data = st.session_state.get("last_recorded_points", [])
+                mouse_data = st.session_state.get("mouse_data", [])
 
                 if len(mouse_data) < 3:
                     st.warning("Need at least 3 recorded points to analyze. Move your mouse in the box.")
