@@ -266,9 +266,18 @@ elif menu == "Behavioral Intelligence":
     else:
         col1, col2 = st.columns([2, 1])
 
-        # Hidden field that will store the JSON-encoded mouse history via JS postMessage
-        if "mouse_data_json" not in st.session_state:
-            st.session_state["mouse_data_json"] = "[]"
+# Hidden fields used by JS to store/communicate mouse movement points
+    if "mouse_data_json" not in st.session_state:
+        st.session_state["mouse_data_json"] = "[]"
+    if "mouse_recording" not in st.session_state:
+        st.session_state["mouse_recording"] = False
+    if "mouse_data_reset" not in st.session_state:
+        st.session_state["mouse_data_reset"] = False
+
+    # Reset mouse data on demand (handled before widget instantiation)
+    if st.session_state["mouse_data_reset"]:
+        st.session_state["mouse_data_json"] = "[]"
+        st.session_state["mouse_data_reset"] = False
 
         st.text_area(
             "Mouse Data",
@@ -302,8 +311,8 @@ elif menu == "Behavioral Intelligence":
 
         with col1:
             if st.button("▶️ Start Recording", key="start_record"):
-                st.session_state["mouse_data_json"] = "[]"
                 st.session_state["mouse_recording"] = True
+                st.session_state["mouse_data_reset"] = True
                 st.experimental_rerun()
             if st.button("⏹️ Stop Recording", key="stop_record"):
                 st.session_state["mouse_recording"] = False
@@ -348,8 +357,8 @@ elif menu == "Behavioral Intelligence":
 
         with col2:
             if st.button("🔄 Reset Recording", key="reset_record"):
-                st.session_state["mouse_data_json"] = "[]"
                 st.session_state["mouse_recording"] = False
+                st.session_state["mouse_data_reset"] = True
                 st.experimental_rerun()
 
             if st.button("🧪 Analyze Movement", key="analyze_manual"):
