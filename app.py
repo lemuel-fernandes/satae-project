@@ -292,12 +292,23 @@ elif menu == "Behavioral Intelligence":
 
                 function sendPoints() {
                     if (buffer.length === 0) return;
-                    Streamlit.setComponentValue(buffer);
+                    if (typeof Streamlit !== 'undefined' && Streamlit.setComponentValue) {
+                        Streamlit.setComponentValue(buffer);
+                    }
                     buffer = [];
                 }
 
+                function ensureStreamlit() {
+                    return typeof Streamlit !== 'undefined' && Streamlit.setComponentValue;
+                }
+
+                // Initialize the component value so Python always sees a list
+                if (ensureStreamlit()) {
+                    Streamlit.setComponentValue([]);
+                }
+
                 box.addEventListener('mousemove', (e) => {
-                    if (!Streamlit) return;
+                    if (!ensureStreamlit()) return;
                     const rect = box.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
