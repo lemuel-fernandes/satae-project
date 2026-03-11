@@ -308,7 +308,7 @@ elif menu == "Behavioral Intelligence":
                 </script>
                 """
 
-                raw = st.components.v1.html(tracker_html, height=320, key="mouse_tracker")
+                raw = st.components.v1.html(tracker_html, height=320)
 
                 if raw:
                     existing = st.session_state.get("mouse_data", [])
