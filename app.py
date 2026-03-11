@@ -2,6 +2,8 @@
 SATAE – Synaptic Adaptive Threat Analysis Engine
 Full-stack Streamlit application for behavioral AI detection and malware analysis.
 """
+import json
+
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
@@ -264,9 +266,43 @@ elif menu == "Behavioral Intelligence":
     else:
         col1, col2 = st.columns([2, 1])
 
+        # Hidden field that will store the JSON-encoded mouse history via JS postMessage
+        if "mouse_data_json" not in st.session_state:
+            st.session_state["mouse_data_json"] = "[]"
+
+        st.text_area(
+            "Mouse Data",
+            value=st.session_state["mouse_data_json"],
+            key="mouse_data_json",
+            height=1,
+            label_visibility="collapsed",
+        )
+
+        # Parent page listener: receives mouse points from the iframe and stores them in the hidden text area
+        st.markdown(
+            """
+            <script>
+            window.addEventListener('message', (event) => {
+                try {
+                    if (!event.data || event.data.type !== 'mouse_data') return;
+
+                    const textarea = document.querySelector('textarea[aria-label="Mouse Data"]');
+                    if (!textarea) return;
+
+                    textarea.value = JSON.stringify(event.data.points);
+                    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+                } catch (err) {
+                    console.warn('mouse tracking listener error', err);
+                }
+            });
+            </script>
+            """,
+            unsafe_allow_html=True,
+        )
+
         with col1:
             if st.button("▶️ Start Recording", key="start_record"):
-                st.session_state["mouse_data"] = []
+                st.session_state["mouse_data_json"] = "[]"
                 st.session_state["mouse_recording"] = True
                 st.experimental_rerun()
             if st.button("⏹️ Stop Recording", key="stop_record"):
@@ -285,7 +321,7 @@ elif menu == "Behavioral Intelligence":
 
                 function sendPoints() {
                     if (buffer.length === 0) return;
-                    Streamlit.setComponentValue(buffer);
+                    window.parent.postMessage({ type: 'mouse_data', points: buffer }, '*');
                     buffer = [];
                 }
 
@@ -308,26 +344,24 @@ elif menu == "Behavioral Intelligence":
                 </script>
                 """
 
-                raw = st.components.v1.html(tracker_html, height=320)
-
-                if raw:
-                    existing = st.session_state.get("mouse_data", [])
-                    existing.extend(raw)
-                    # Cap stored points to avoid excessive memory usage
-                    st.session_state["mouse_data"] = existing[-800:]
+                st.components.v1.html(tracker_html, height=320)
 
         with col2:
             if st.button("🔄 Reset Recording", key="reset_record"):
-                st.session_state["mouse_data"] = []
+                st.session_state["mouse_data_json"] = "[]"
                 st.session_state["mouse_recording"] = False
                 st.experimental_rerun()
 
             if st.button("🧪 Analyze Movement", key="analyze_manual"):
-                if len(st.session_state["mouse_data"]) < 3:
+                try:
+                    mouse_data = json.loads(st.session_state.get("mouse_data_json", "[]"))
+                except Exception:
+                    mouse_data = []
+
+                if len(mouse_data) < 3:
                     st.warning("Need at least 3 recorded points to analyze. Move your mouse in the box.")
                 else:
                     with st.spinner("Analyzing recorded movement..."):
-                        mouse_data = st.session_state["mouse_data"]
                         features = extract_mouse_features(mouse_data)
                         classification, confidence = behavior_service.classify_behavior(features)
                         risk_score = scoring_service.calculate_risk_score(confidence, classification)
@@ -336,7 +370,7 @@ elif menu == "Behavioral Intelligence":
                             "Manual Recording",
                             classification,
                             confidence,
-                            risk_score
+                            risk_score,
                         )
 
                     # Display results
@@ -357,6 +391,36 @@ elif menu == "Behavioral Intelligence":
                         risk_color = scoring_service.get_risk_color(risk_score)
                         st.markdown(f"# {risk_color} {risk_score}")
                         st.caption(f"Level: {risk_level}")
+
+                    st.divider()
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        st.subheader("Behavioral Features")
+                        st.metric("Velocity Variance", f"{features[0]:.2f}")
+                        st.metric("Acceleration Variance", f"{features[1]:.2f}")
+
+                    with col2:
+                        st.subheader("Pattern Metrics")
+                        st.metric("Curvature", f"{features[2]:.4f}")
+                        st.metric("Jitter", f"{features[3]:.2f}")
+
+                    st.divider()
+
+                    if classification == "AI Bot" and confidence > 0.7:
+                        st.warning("⚠️ Automated Pattern Detected")
+
+                        if not st.session_state.get("captcha_required", False):
+                            st.session_state["captcha_required"] = True
+                            st.session_state["captcha_passed"] = False
+                            st.experimental_rerun()
+
+                        st.info("The app is locked until the CAPTCHA is completed.")
+                        if st.button("🔐 Verify CAPTCHA", key="captcha_verify"):
+                            st.session_state["captcha_passed"] = True
+                            st.session_state["captcha_required"] = False
+                            st.success("✅ Human Verified! CAPTCHA Challenge Passed")
 
                     st.divider()
 
