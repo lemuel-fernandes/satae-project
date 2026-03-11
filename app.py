@@ -28,6 +28,16 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Enforce CAPTCHA lock when required
+if st.session_state.get("captcha_required", False) and not st.session_state.get("captcha_passed", False):
+    st.title("🔐 CAPTCHA Verification Required")
+    st.warning("Automated behavior detected. Complete the CAPTCHA to continue.")
+    if st.button("🔐 Verify CAPTCHA", key="captcha_verify"):
+        st.session_state["captcha_passed"] = True
+        st.session_state["captcha_required"] = False
+        st.success("✅ Human Verified! You can now continue using the app.")
+    st.stop()
+
 # Custom styling
 st.markdown("""
     <style>
@@ -226,7 +236,17 @@ elif menu == "Behavioral Intelligence":
         # CAPTCHA challenge for suspected bots
         if classification == "AI Bot" and confidence > 0.7:
             st.warning("⚠️ Automated Pattern Detected")
-            if st.button("🔐 Verify CAPTCHA"):
+
+            # Lock the application until the CAPTCHA is passed
+            if not st.session_state.get("captcha_required", False):
+                st.session_state["captcha_required"] = True
+                st.session_state["captcha_passed"] = False
+                st.experimental_rerun()
+
+            st.info("The app is locked until the CAPTCHA is completed.")
+            if st.button("🔐 Verify CAPTCHA", key="captcha_verify"):
+                st.session_state["captcha_passed"] = True
+                st.session_state["captcha_required"] = False
                 st.success("✅ Human Verified! CAPTCHA Challenge Passed")
 
 # ─────────────────────────────────────────────
