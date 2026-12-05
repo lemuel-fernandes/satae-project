@@ -348,8 +348,8 @@ pytest --cov=satae --cov-report=term-missing
 
 The suite covers scoring invariants, rule behavior on generated PDFs/scripts/archives/macro
 documents, PE false-positive regression on a real Windows binary, analysis and storage round-trips,
-report rendering, the CLI, and the FastAPI endpoints. Tests never download datasets, call external
-APIs, or execute uploaded files.
+report rendering, VirusTotal parsing with mocked responses, the CLI, and the FastAPI endpoints. Tests
+never download datasets, call external APIs, or execute uploaded files.
 
 GitHub Actions runs Ruff and pytest on Python 3.10, 3.11, and 3.12 for every push and pull request.
 
