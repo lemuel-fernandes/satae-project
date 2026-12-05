@@ -1,0 +1,19 @@
+# Build context for the Streamlit and FastAPI images.
+**/__pycache__
+**/*.pyc
+.git
+.gitignore
+.github
+.venv
+venv
+node_modules
+.next
+data/raw
+data/processed
+data/satae.db*
+logs
+reports
+tests
+docs
+*.md
+temp_*
