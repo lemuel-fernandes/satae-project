@@ -98,7 +98,9 @@ def render(store: AnalysisStore) -> None:
         return
 
     columns = st.columns(2)
-    for column, key, label in zip(columns, ("pe", "mouse"), ("PE triage model", "Behavior model"), strict=False):
+    for column, key, label in zip(
+        columns, ("pe", "mouse"), ("PE triage model", "Behavior model"), strict=False
+    ):
         payload = metrics[key]
         test = payload["test"]
         with column:

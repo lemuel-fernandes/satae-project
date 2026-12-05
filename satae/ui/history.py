@@ -35,7 +35,8 @@ def render(store: AnalysisStore) -> None:
             ("Files", str(stats["files"])),
             ("Behavior", str(stats["behaviors"])),
             ("High / critical", str(stats["high"] + stats["critical"])),
-        ], strict=False,
+        ],
+        strict=False,
     ):
         with column:
             st.metric(label, value)

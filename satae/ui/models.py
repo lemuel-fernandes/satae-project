@@ -139,7 +139,9 @@ def _render_model(payload: dict, prefix: str) -> None:
     available = [(label, path) for label, path in available if path.exists()]
     for row_start in range(0, len(available), 2):
         columns = st.columns(2)
-        for column, (label, path) in zip(columns, available[row_start : row_start + 2], strict=False):
+        for column, (label, path) in zip(
+            columns, available[row_start : row_start + 2], strict=False
+        ):
             with column:
                 st.markdown(f"**{label}**")
                 st.image(str(path), use_column_width=True)
