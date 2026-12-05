@@ -4,6 +4,8 @@
 .git
 .gitignore
 .github
+.env
+.env.*
 .streamlit/secrets.toml
 .venv
 venv
