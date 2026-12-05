@@ -60,6 +60,7 @@ include = ["satae*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 filterwarnings = [
   "ignore:PKCS#7 certificates could not be parsed as DER:UserWarning",

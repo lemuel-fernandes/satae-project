@@ -26,4 +26,4 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Test
-        run: pytest --cov=satae --cov-report=term-missing
+        run: python -m pytest --cov=satae --cov-report=term-missing
