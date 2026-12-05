@@ -55,6 +55,9 @@ Repository = "https://github.com/lemuel-fernandes/satae-project"
 [tool.setuptools.packages.find]
 include = ["satae*"]
 
+[tool.setuptools.package-data]
+"satae.ui.mouse_tracker" = ["frontend/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
