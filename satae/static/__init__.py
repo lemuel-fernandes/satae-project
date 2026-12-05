@@ -1,0 +1,1 @@
+"""Static file analysis package."""

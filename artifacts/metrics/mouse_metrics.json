@@ -1,0 +1,360 @@
+{
+  "model": "mouse",
+  "model_name": "Human vs automation mouse model",
+  "version": "mouse-xgb-20261205",
+  "dataset_version": "clamp-5184+mouse-3000-v1",
+  "created_at": "2026-12-05T10:51:45.808876+00:00",
+  "algorithm": "XGBoost (histogram tree method)",
+  "target": "label_bot (1 = automated, 0 = human)",
+  "data": {
+    "processed_file": "data/processed/mouse_features.csv",
+    "rows": 2998,
+    "features": 34,
+    "bot_count": 400,
+    "human_count": 2598,
+    "split": {
+      "train": 2098,
+      "validation": 300,
+      "test": 600
+    }
+  },
+  "feature_columns": [
+    "n_points",
+    "duration",
+    "path_length",
+    "net_displacement",
+    "straightness",
+    "efficiency",
+    "x_range",
+    "y_range",
+    "bbox_area",
+    "speed_mean",
+    "speed_std",
+    "speed_cv",
+    "speed_max",
+    "speed_p95",
+    "speed_entropy",
+    "accel_mean_abs",
+    "accel_std",
+    "accel_cv",
+    "jerk_std",
+    "turn_mean_abs",
+    "turn_std",
+    "turn_max_abs",
+    "direction_changes",
+    "dt_mean",
+    "dt_std",
+    "dt_cv",
+    "dt_entropy",
+    "pause_ratio",
+    "pause_count",
+    "pause_mean",
+    "step_mean",
+    "step_std",
+    "step_cv",
+    "jitter"
+  ],
+  "thresholds": {
+    "f1_optimal": 0.2439,
+    "fpr_at_5_percent": 0.1138,
+    "recall_at_90_percent": 0.2888
+  },
+  "validation": {
+    "threshold": 0.2439,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "mcc": 1.0,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "brier": 0.0685,
+    "log_loss": 0.2404,
+    "confusion_matrix": {
+      "true_negative": 260,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_positive": 40
+    },
+    "n": 300,
+    "positive_rate": 0.1333
+  },
+  "test": {
+    "threshold": 0.2439,
+    "accuracy": 0.99,
+    "balanced_accuracy": 0.9731,
+    "precision": 0.9744,
+    "recall": 0.95,
+    "specificity": 0.9962,
+    "f1": 0.962,
+    "mcc": 0.9564,
+    "roc_auc": 0.9997,
+    "average_precision": 0.998,
+    "brier": 0.0694,
+    "log_loss": 0.2428,
+    "confusion_matrix": {
+      "true_negative": 518,
+      "false_positive": 2,
+      "false_negative": 4,
+      "true_positive": 76
+    },
+    "n": 600,
+    "positive_rate": 0.1333
+  },
+  "test_at_0_5": {
+    "threshold": 0.5,
+    "accuracy": 0.8667,
+    "balanced_accuracy": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "mcc": 0.0,
+    "roc_auc": 0.9997,
+    "average_precision": 0.998,
+    "brier": 0.0694,
+    "log_loss": 0.2428,
+    "confusion_matrix": {
+      "true_negative": 520,
+      "false_positive": 0,
+      "false_negative": 80,
+      "true_positive": 0
+    },
+    "n": 600,
+    "positive_rate": 0.1333
+  },
+  "cross_validation": {
+    "roc_auc": {
+      "mean": 0.9999,
+      "std": 0.0001,
+      "folds": [
+        0.9998,
+        1.0,
+        1.0,
+        0.9997,
+        1.0
+      ]
+    },
+    "average_precision": {
+      "mean": 0.9994,
+      "std": 0.0007,
+      "folds": [
+        0.9991,
+        1.0,
+        0.9998,
+        0.998,
+        1.0
+      ]
+    },
+    "f1": {
+      "mean": 0.9842,
+      "std": 0.0086,
+      "folds": [
+        0.976,
+        0.9841,
+        0.9841,
+        0.9767,
+        1.0
+      ]
+    },
+    "precision": {
+      "mean": 0.9938,
+      "std": 0.0123,
+      "folds": [
+        1.0,
+        1.0,
+        1.0,
+        0.9692,
+        1.0
+      ]
+    },
+    "recall": {
+      "mean": 0.975,
+      "std": 0.0159,
+      "folds": [
+        0.9531,
+        0.9688,
+        0.9688,
+        0.9844,
+        1.0
+      ]
+    }
+  },
+  "best_iteration": 5,
+  "ablation_geometry_only": {
+    "feature_count": 16,
+    "threshold": 0.5,
+    "accuracy": 0.995,
+    "balanced_accuracy": 0.9918,
+    "precision": 0.9753,
+    "recall": 0.9875,
+    "specificity": 0.9962,
+    "f1": 0.9814,
+    "mcc": 0.9785,
+    "roc_auc": 0.9999,
+    "average_precision": 0.9991,
+    "brier": 0.0031,
+    "log_loss": 0.0126,
+    "confusion_matrix": {
+      "true_negative": 518,
+      "false_positive": 2,
+      "false_negative": 1,
+      "true_positive": 79
+    },
+    "n": 600,
+    "positive_rate": 0.1333
+  },
+  "feature_importance": [
+    {
+      "feature": "pause_ratio",
+      "gain": 0.162893
+    },
+    {
+      "feature": "pause_mean",
+      "gain": 0.111029
+    },
+    {
+      "feature": "dt_std",
+      "gain": 0.110276
+    },
+    {
+      "feature": "pause_count",
+      "gain": 0.100747
+    },
+    {
+      "feature": "dt_mean",
+      "gain": 0.053665
+    },
+    {
+      "feature": "speed_mean",
+      "gain": 0.05269
+    },
+    {
+      "feature": "duration",
+      "gain": 0.05187
+    },
+    {
+      "feature": "speed_std",
+      "gain": 0.042753
+    },
+    {
+      "feature": "jitter",
+      "gain": 0.034473
+    },
+    {
+      "feature": "accel_mean_abs",
+      "gain": 0.033159
+    },
+    {
+      "feature": "dt_cv",
+      "gain": 0.028511
+    },
+    {
+      "feature": "turn_max_abs",
+      "gain": 0.027353
+    },
+    {
+      "feature": "step_std",
+      "gain": 0.023483
+    },
+    {
+      "feature": "speed_cv",
+      "gain": 0.021632
+    },
+    {
+      "feature": "accel_std",
+      "gain": 0.020137
+    },
+    {
+      "feature": "step_mean",
+      "gain": 0.018622
+    },
+    {
+      "feature": "direction_changes",
+      "gain": 0.014078
+    },
+    {
+      "feature": "jerk_std",
+      "gain": 0.012857
+    },
+    {
+      "feature": "y_range",
+      "gain": 0.009487
+    },
+    {
+      "feature": "dt_entropy",
+      "gain": 0.009014
+    },
+    {
+      "feature": "speed_max",
+      "gain": 0.008448
+    },
+    {
+      "feature": "accel_cv",
+      "gain": 0.0078
+    },
+    {
+      "feature": "n_points",
+      "gain": 0.007521
+    },
+    {
+      "feature": "step_cv",
+      "gain": 0.007463
+    },
+    {
+      "feature": "speed_entropy",
+      "gain": 0.005982
+    },
+    {
+      "feature": "bbox_area",
+      "gain": 0.004771
+    },
+    {
+      "feature": "x_range",
+      "gain": 0.004726
+    },
+    {
+      "feature": "turn_mean_abs",
+      "gain": 0.004366
+    },
+    {
+      "feature": "turn_std",
+      "gain": 0.002724
+    },
+    {
+      "feature": "path_length",
+      "gain": 0.002287
+    },
+    {
+      "feature": "efficiency",
+      "gain": 0.002196
+    },
+    {
+      "feature": "net_displacement",
+      "gain": 0.001796
+    },
+    {
+      "feature": "straightness",
+      "gain": 0.001194
+    },
+    {
+      "feature": "speed_p95",
+      "gain": 0.0
+    }
+  ],
+  "plots": {
+    "roc_curve": "mouse_roc_curve.png",
+    "precision_recall": "mouse_precision_recall.png",
+    "calibration": "mouse_calibration.png",
+    "confusion_matrix": "mouse_confusion_matrix.png",
+    "feature_importance": "mouse_feature_importance.png"
+  },
+  "limitations": [
+    "The public bot trajectories were synthesised by the dataset authors; real automation may look different.",
+    "Near-perfect random-split performance is a property of this benchmark. It is not evidence of production accuracy.",
+    "The timing ablation shows how much the result depends on event timing. Browsers and devices sample events differently.",
+    "This is not user identification or biometric authentication."
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "model": "pe",
+  "model_name": "PE header triage model",
+  "version": "pe-xgb-20261205",
+  "dataset_version": "clamp-5184+mouse-3000-v1",
+  "created_at": "2026-12-05T10:51:36.015174+00:00",
+  "algorithm": "XGBoost (histogram tree method)",
+  "target": "class (1 = malicious, 0 = benign)",
+  "data": {
+    "processed_file": "data/processed/clamp_pe_features.csv",
+    "rows": 5207,
+    "features": 60,
+    "positive_count": 2719,
+    "negative_count": 2488,
+    "split": {
+      "train": 3644,
+      "validation": 521,
+      "test": 1042
+    },
+    "group_column": "packer_type"
+  },
+  "feature_columns": [
+    "e_cblp",
+    "e_cp",
+    "e_cparhdr",
+    "e_maxalloc",
+    "e_sp",
+    "e_lfanew",
+    "NumberOfSections",
+    "CreationYear",
+    "FH_char0",
+    "FH_char2",
+    "FH_char3",
+    "FH_char4",
+    "FH_char5",
+    "FH_char6",
+    "FH_char7",
+    "FH_char8",
+    "FH_char9",
+    "FH_char10",
+    "FH_char12",
+    "FH_char14",
+    "MajorLinkerVersion",
+    "MinorLinkerVersion",
+    "SizeOfCode",
+    "SizeOfInitializedData",
+    "SizeOfUninitializedData",
+    "AddressOfEntryPoint",
+    "BaseOfCode",
+    "BaseOfData",
+    "ImageBase",
+    "MajorOperatingSystemVersion",
+    "MinorOperatingSystemVersion",
+    "MajorImageVersion",
+    "MinorImageVersion",
+    "MajorSubsystemVersion",
+    "MinorSubsystemVersion",
+    "SizeOfImage",
+    "SizeOfHeaders",
+    "CheckSum",
+    "Subsystem",
+    "OH_DLLchar0",
+    "OH_DLLchar1",
+    "OH_DLLchar2",
+    "OH_DLLchar3",
+    "OH_DLLchar4",
+    "OH_DLLchar7",
+    "OH_DLLchar8",
+    "OH_DLLchar9",
+    "SizeOfStackReserve",
+    "SizeOfStackCommit",
+    "SizeOfHeapReserve",
+    "SizeOfHeapCommit",
+    "LoaderFlags",
+    "sus_sections",
+    "non_sus_sections",
+    "packer",
+    "E_text",
+    "E_data",
+    "filesize",
+    "E_file",
+    "fileinfo"
+  ],
+  "thresholds": {
+    "f1_optimal": 0.8022,
+    "fpr_at_1_percent": 0.8022,
+    "recall_at_95_percent": 0.9545
+  },
+  "validation": {
+    "threshold": 0.8022,
+    "accuracy": 0.9981,
+    "balanced_accuracy": 0.9982,
+    "precision": 1.0,
+    "recall": 0.9963,
+    "specificity": 1.0,
+    "f1": 0.9982,
+    "mcc": 0.9962,
+    "roc_auc": 0.9998,
+    "average_precision": 0.9998,
+    "brier": 0.0058,
+    "log_loss": 0.0234,
+    "confusion_matrix": {
+      "true_negative": 249,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_positive": 271
+    },
+    "n": 521,
+    "positive_rate": 0.5221
+  },
+  "test": {
+    "threshold": 0.8022,
+    "accuracy": 0.9885,
+    "balanced_accuracy": 0.9888,
+    "precision": 0.9963,
+    "recall": 0.9816,
+    "specificity": 0.996,
+    "f1": 0.9889,
+    "mcc": 0.9771,
+    "roc_auc": 0.9993,
+    "average_precision": 0.9994,
+    "brier": 0.0094,
+    "log_loss": 0.0345,
+    "confusion_matrix": {
+      "true_negative": 496,
+      "false_positive": 2,
+      "false_negative": 10,
+      "true_positive": 534
+    },
+    "n": 1042,
+    "positive_rate": 0.5221
+  },
+  "test_at_0_5": {
+    "threshold": 0.5,
+    "accuracy": 0.9866,
+    "balanced_accuracy": 0.9865,
+    "precision": 0.9871,
+    "recall": 0.9871,
+    "specificity": 0.9859,
+    "f1": 0.9871,
+    "mcc": 0.9731,
+    "roc_auc": 0.9993,
+    "average_precision": 0.9994,
+    "brier": 0.0094,
+    "log_loss": 0.0345,
+    "confusion_matrix": {
+      "true_negative": 491,
+      "false_positive": 7,
+      "false_negative": 7,
+      "true_positive": 537
+    },
+    "n": 1042,
+    "positive_rate": 0.5221
+  },
+  "cross_validation": {
+    "roc_auc": {
+      "mean": 0.9994,
+      "std": 0.0005,
+      "folds": [
+        0.9986,
+        0.9997,
+        0.9988,
+        0.9998,
+        0.9999
+      ]
+    },
+    "average_precision": {
+      "mean": 0.9994,
+      "std": 0.0005,
+      "folds": [
+        0.9986,
+        0.9997,
+        0.9988,
+        0.9998,
+        0.9999
+      ]
+    },
+    "f1": {
+      "mean": 0.9884,
+      "std": 0.0042,
+      "folds": [
+        0.9896,
+        0.9801,
+        0.9908,
+        0.9896,
+        0.9919
+      ]
+    },
+    "precision": {
+      "mean": 0.9945,
+      "std": 0.0034,
+      "folds": [
+        0.9931,
+        0.9976,
+        0.9886,
+        0.9953,
+        0.9977
+      ]
+    },
+    "recall": {
+      "mean": 0.9825,
+      "std": 0.0101,
+      "folds": [
+        0.9862,
+        0.9632,
+        0.9931,
+        0.9839,
+        0.9862
+      ]
+    }
+  },
+  "grouped_stress_test": {
+    "split": "GroupShuffleSplit by packer family",
+    "folds_used": 5,
+    "roc_auc_mean": 0.9839,
+    "roc_auc_min": 0.9655,
+    "average_precision_mean": 0.9773,
+    "f1_mean": 0.9084
+  },
+  "best_iteration": 243,
+  "feature_importance": [
+    {
+      "feature": "SizeOfStackReserve",
+      "gain": 0.308508
+    },
+    {
+      "feature": "OH_DLLchar2",
+      "gain": 0.255749
+    },
+    {
+      "feature": "FH_char12",
+      "gain": 0.142815
+    },
+    {
+      "feature": "Subsystem",
+      "gain": 0.037034
+    },
+    {
+      "feature": "CheckSum",
+      "gain": 0.02608
+    },
+    {
+      "feature": "MajorSubsystemVersion",
+      "gain": 0.017736
+    },
+    {
+      "feature": "filesize",
+      "gain": 0.017548
+    },
+    {
+      "feature": "fileinfo",
+      "gain": 0.016123
+    },
+    {
+      "feature": "OH_DLLchar0",
+      "gain": 0.015792
+    },
+    {
+      "feature": "OH_DLLchar7",
+      "gain": 0.015558
+    },
+    {
+      "feature": "E_file",
+      "gain": 0.012147
+    },
+    {
+      "feature": "ImageBase",
+      "gain": 0.010081
+    },
+    {
+      "feature": "e_lfanew",
+      "gain": 0.008359
+    },
+    {
+      "feature": "OH_DLLchar4",
+      "gain": 0.008169
+    },
+    {
+      "feature": "MinorOperatingSystemVersion",
+      "gain": 0.007457
+    },
+    {
+      "feature": "AddressOfEntryPoint",
+      "gain": 0.006794
+    },
+    {
+      "feature": "FH_char0",
+      "gain": 0.006316
+    },
+    {
+      "feature": "MajorLinkerVersion",
+      "gain": 0.006314
+    },
+    {
+      "feature": "SizeOfUninitializedData",
+      "gain": 0.005798
+    },
+    {
+      "feature": "E_data",
+      "gain": 0.005339
+    },
+    {
+      "feature": "MajorImageVersion",
+      "gain": 0.005144
+    },
+    {
+      "feature": "BaseOfCode",
+      "gain": 0.004977
+    },
+    {
+      "feature": "FH_char2",
+      "gain": 0.004595
+    },
+    {
+      "feature": "sus_sections",
+      "gain": 0.004537
+    },
+    {
+      "feature": "MinorSubsystemVersion",
+      "gain": 0.004506
+    },
+    {
+      "feature": "SizeOfStackCommit",
+      "gain": 0.004432
+    },
+    {
+      "feature": "NumberOfSections",
+      "gain": 0.004376
+    },
+    {
+      "feature": "e_cblp",
+      "gain": 0.004118
+    },
+    {
+      "feature": "non_sus_sections",
+      "gain": 0.004093
+    },
+    {
+      "feature": "SizeOfCode",
+      "gain": 0.003643
+    },
+    {
+      "feature": "BaseOfData",
+      "gain": 0.003382
+    },
+    {
+      "feature": "MinorLinkerVersion",
+      "gain": 0.003254
+    },
+    {
+      "feature": "MajorOperatingSystemVersion",
+      "gain": 0.003173
+    },
+    {
+      "feature": "E_text",
+      "gain": 0.003072
+    },
+    {
+      "feature": "packer",
+      "gain": 0.002934
+    },
+    {
+      "feature": "e_cp",
+      "gain": 0.00285
+    },
+    {
+      "feature": "FH_char3",
+      "gain": 0.002575
+    },
+    {
+      "feature": "SizeOfInitializedData",
+      "gain": 0.002335
+    },
+    {
+      "feature": "MinorImageVersion",
+      "gain": 0.001833
+    },
+    {
+      "feature": "FH_char6",
+      "gain": 0.000453
+    },
+    {
+      "feature": "e_cparhdr",
+      "gain": 0.0
+    },
+    {
+      "feature": "e_maxalloc",
+      "gain": 0.0
+    },
+    {
+      "feature": "e_sp",
+      "gain": 0.0
+    },
+    {
+      "feature": "CreationYear",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char4",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char5",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char7",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char8",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char9",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char10",
+      "gain": 0.0
+    },
+    {
+      "feature": "FH_char14",
+      "gain": 0.0
+    },
+    {
+      "feature": "SizeOfImage",
+      "gain": 0.0
+    },
+    {
+      "feature": "SizeOfHeaders",
+      "gain": 0.0
+    },
+    {
+      "feature": "OH_DLLchar1",
+      "gain": 0.0
+    },
+    {
+      "feature": "OH_DLLchar3",
+      "gain": 0.0
+    },
+    {
+      "feature": "OH_DLLchar8",
+      "gain": 0.0
+    },
+    {
+      "feature": "OH_DLLchar9",
+      "gain": 0.0
+    },
+    {
+      "feature": "SizeOfHeapReserve",
+      "gain": 0.0
+    },
+    {
+      "feature": "SizeOfHeapCommit",
+      "gain": 0.0
+    },
+    {
+      "feature": "LoaderFlags",
+      "gain": 0.0
+    }
+  ],
+  "plots": {
+    "roc_curve": "pe_roc_curve.png",
+    "precision_recall": "pe_precision_recall.png",
+    "calibration": "pe_calibration.png",
+    "confusion_matrix": "pe_confusion_matrix.png",
+    "feature_importance": "pe_feature_importance.png"
+  },
+  "limitations": [
+    "ClaMP is a historical, header-only dataset. It does not represent current malware.",
+    "Random-split scores are near-perfect because the source corpus is separable; the grouped packer stress test is the more realistic estimate.",
+    "The model cannot detect behavior that only appears at runtime.",
+    "A model score is supporting evidence, not a verdict. Rules and analyst review are required."
+  ]
+}
