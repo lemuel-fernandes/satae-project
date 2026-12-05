@@ -4,6 +4,7 @@
 .git
 .gitignore
 .github
+.streamlit/secrets.toml
 .venv
 venv
 node_modules
